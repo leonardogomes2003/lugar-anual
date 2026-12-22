@@ -1,0 +1,41 @@
+{
+  "name": "lugar-anual",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:telemovel": "vite --host",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "preview:telemovel": "vite preview --host",
+    "test": "vitest run",
+    "icones": "node scripts/gerar-icones.mjs",
+    "predev": "npm run icones",
+    "predev:telemovel": "npm run icones",
+    "prebuild": "npm run icones"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "idb": "^8.0.4",
+    "lucide-react": "^1.94.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.2.9",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

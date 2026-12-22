@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+
+  --color-noite: #060b18;
+  --color-bancada: #0e1830;
+  --color-bancada-2: #17243f;
+  --color-linha: #22335a;
+  --color-azul: #1a5bc4;
+  --color-azul-claro: #7fb0ff;
+  --color-branco: #f4f7fc;
+  --color-nevoa: #9badcf;
+  --color-ouro: #dcbb66;
+  --color-alerta: #f29a9a;
+}
+
+@layer base {
+  html {
+    background: var(--color-noite);
+    color: var(--color-branco);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  button,
+  label,
+  select {
+    touch-action: manipulation;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-azul-claro);
+    outline-offset: 2px;
+  }
+  dialog::backdrop {
+    background: rgb(3 6 14 / 0.75);
+  }
+}
+
+/* Números de marcador: estreitos e pesados, com os algarismos alinhados. */
+@utility numeros {
+  font-stretch: 75%;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+@utility campo {
+  width: 100%;
+  min-height: 3rem;
+  border-radius: 0.625rem;
+  border: 1px solid var(--color-linha);
+  background: var(--color-noite);
+  padding: 0.625rem 0.875rem;
+  /* Abaixo de 16px o iPhone faz zoom ao focar. */
+  font-size: 1rem;
+  color: var(--color-branco);
+  color-scheme: dark;
+  &::placeholder {
+    color: var(--color-nevoa);
+    opacity: 0.7;
+  }
+}
+
+@utility botao {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+  padding-inline: 1rem;
+  font-weight: 650;
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+@utility botao-principal {
+  background: var(--color-azul);
+  color: white;
+  &:active {
+    background: color-mix(in srgb, var(--color-azul), black 15%);
+  }
+}
+
+@utility botao-secundario {
+  background: var(--color-bancada-2);
+  color: var(--color-branco);
+  &:active {
+    background: var(--color-linha);
+  }
+}
+
+@keyframes subir {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+}
+
+dialog.folha[open] {
+  animation: subir 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
