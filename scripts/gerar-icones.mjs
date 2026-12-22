@@ -13,7 +13,7 @@ const FUNDO = '#060b18'
 const icones = [
   { ficheiro: 'icon-192.png', lado: 192, ocupacao: 0.8 },
   { ficheiro: 'icon-512.png', lado: 512, ocupacao: 0.8 },
-  { ficheiro: 'icon-maskable-512.png', lado: 512, ocupacao: 0.58 },
+  { ficheiro: 'icon-maskable-512.png', lado: 512, ocupacao: 0.7 },
   { ficheiro: 'apple-touch-icon.png', lado: 180, ocupacao: 0.76 },
 ]
 
