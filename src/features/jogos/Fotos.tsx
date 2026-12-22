@@ -3,9 +3,11 @@ import { useEffect, useState } from 'react'
 import { Folha } from '../../components/Folha'
 import { apagarFoto, guardarFoto, lerFotos } from '../../data/bd'
 import { comprimirFoto } from '../../data/fotos'
+import { useDados } from '../../state/dados'
 import { MAX_FOTOS, novoId, type Foto } from '../../domain/tipos'
 
 export function Fotos({ jogoId }: { jogoId: string }) {
+  const { agendarSync } = useDados()
   const [fotos, setFotos] = useState<Foto[]>([])
   const [aberta, setAberta] = useState<Foto | null>(null)
   const [aGuardar, setAGuardar] = useState(false)
@@ -22,6 +24,7 @@ export function Fotos({ jogoId }: { jogoId: string }) {
       for (const ficheiro of ficheiros.slice(0, MAX_FOTOS - fotos.length)) {
         const foto = { id: novoId(), jogoId, imagem: await comprimirFoto(ficheiro) }
         await guardarFoto(foto)
+        agendarSync()
         setFotos((f) => [...f, foto])
       }
     } catch {
@@ -35,6 +38,7 @@ export function Fotos({ jogoId }: { jogoId: string }) {
     setAberta(null)
     try {
       await apagarFoto(foto.id)
+      agendarSync()
       setFotos((f) => f.filter((x) => x.id !== foto.id))
     } catch {
       setErro('Não consegui apagar a foto.')

@@ -21,7 +21,7 @@ export function juntarJogos(existentes: Jogo[], importados: DadosJogo[]): Juncao
   let atualizados = 0
 
   for (const dados of importados) {
-    const par = encontrar([...atuais.values()].filter((j) => !usados.has(j.id)), dados)
+    const par = encontrarJogo([...atuais.values()].filter((j) => !usados.has(j.id)), dados)
     if (!par) {
       const jogo = novoJogo(dados)
       usados.add(jogo.id)
@@ -39,7 +39,7 @@ export function juntarJogos(existentes: Jogo[], importados: DadosJogo[]): Juncao
   return { alterados: [...alterados.values()], novos, atualizados }
 }
 
-function encontrar(jogos: Jogo[], d: DadosJogo): Jogo | undefined {
+export function encontrarJogo(jogos: Jogo[], d: DadosJogo): Jogo | undefined {
   const distancia = (j: Jogo) => Math.abs(Date.parse(j.data) - Date.parse(d.data)) / 86_400_000
   return jogos
     .filter(

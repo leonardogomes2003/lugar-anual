@@ -33,7 +33,7 @@ export function App() {
     <div className="mx-auto max-w-md">
       <Cabecalho />
       <main className="px-4 pt-2 pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
-        {separador === 'dashboard' && <Dashboard abrirJogo={abrirJogo} />}
+        {separador === 'dashboard' && <Dashboard abrirJogo={abrirJogo} abrirConta={() => setSeparador('definicoes')} />}
         {separador === 'jogos' && (
           <Jogos abrirJogo={abrirJogo} adicionar={() => setFolha({ tipo: 'formulario', id: null })} />
         )}

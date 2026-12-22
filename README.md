@@ -1,6 +1,6 @@
 # Lugar Anual
 
-App para o telemóvel com a época do FC Porto, as contas do Lugar Anual e o diário de jogos no Dragão. Os dados ficam só no telemóvel, em IndexedDB. Não há login nem servidor.
+App para o telemóvel com a época do FC Porto, as contas do Lugar Anual e o diário de jogos no Dragão. Os dados ficam no telemóvel, em IndexedDB. Ter conta é opcional: serve para os guardar também online e abrir noutro telemóvel.
 
 ## Correr no computador
 
@@ -23,9 +23,27 @@ Para a testar no telemóvel, na mesma rede Wi-Fi, usa `npm run dev:telemovel` e 
    - **iPhone:** no Safari, Partilhar → Adicionar ao ecrã principal.
    - **Android:** no Chrome, menu ⋮ → Adicionar ao ecrã principal.
 
-O que fica publicado é só a app vazia. Os teus dados nunca saem do telemóvel.
+O que fica publicado é só a app vazia. Sem conta, os teus dados nunca saem do telemóvel.
 
 Começa a preencher só depois de instalares. Os dados pertencem ao endereço e ao browser onde os escreveste, e no iPhone a app instalada não partilha dados com o Safari. Para os mudar de sítio, usa Exportar e Importar backup.
+
+## Contas
+
+Cada conta tem um username e um código de 4 dígitos, e só vê os seus dados. A base de dados é Postgres no Supabase, criada por `supabase/migrations/`:
+
+- As tabelas estão no esquema `lugar_anual`, que a API não expõe. A app só usa as funções `lugar_criar_conta`, `lugar_entrar`, `lugar_sair` e `lugar_sincronizar`.
+- O código é guardado com bcrypt. Ao fim de 5 códigos errados a conta fica bloqueada 15 minutos, e o tempo duplica a cada bloqueio, até um dia. Há também limites por endereço IP.
+- Um código de 4 dígitos é uma proteção básica. Quem administra a base de dados consegue ver os dados.
+- A app grava sempre primeiro no telemóvel e envia depois. Se o mesmo jogo mudar em dois telemóveis, fica a alteração mais recente.
+- O endereço e a chave pública estão em `src/data/sync/config.ts`.
+
+Para repor um código esquecido, no editor SQL do Supabase:
+
+```sql
+update lugar_anual.contas
+set codigo_hash = extensions.crypt('1234', extensions.gen_salt('bf', 10)), falhas = 0, bloqueios = 0, bloqueada_ate = null
+where username = 'nome';
+```
 
 ## Pôr o emblema oficial
 
@@ -55,6 +73,7 @@ src/
     bd.ts                    IndexedDB
     backup.ts                exportar e importar
     fotos.ts                 compressão das fotos
+    sync/                    contas e sincronização
     validar.ts               validação de tudo o que vem de fora
     sources/                 fontes de jogos e regras para os juntar
   state/dados.tsx            estado da app, gravado no IndexedDB

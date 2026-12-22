@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { CampoEuros } from '../../components/Campos'
 import { epocaVizinha } from '../../domain/epoca'
 import { useDados } from '../../state/dados'
+import { SeccaoConta } from './SeccaoConta'
 import { SeccaoBackup } from './SeccaoBackup'
 import { SeccaoImportar } from './SeccaoImportar'
 
@@ -39,6 +40,7 @@ export function Definicoes() {
           ajuda="Inclui todas as competições. Se um jogo tiver custo extra, regista-o na ficha desse jogo."
         />
       </Seccao>
+      <SeccaoConta />
       <SeccaoImportar />
       <SeccaoBackup />
     </div>

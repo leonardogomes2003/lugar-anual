@@ -8,7 +8,7 @@ import { useDados } from '../../state/dados'
 import { BotaoFicheiro, Seccao } from './Definicoes'
 
 export function SeccaoBackup() {
-  const { todosOsJogos, definicoes, alterarDefinicoes, restaurar } = useDados()
+  const { conta, todosOsJogos, definicoes, alterarDefinicoes, restaurar } = useDados()
   const [porConfirmar, setPorConfirmar] = useState<Backup | null>(null)
   const [mensagem, setMensagem] = useState<{ texto: string; erro: boolean } | null>(null)
 
@@ -47,7 +47,9 @@ export function SeccaoBackup() {
   return (
     <Seccao titulo="Backup">
       <p className="text-sm text-nevoa">
-        Os dados existem só neste telemóvel. Se o perderes ou limpares o browser, só um backup os traz de volta.{' '}
+        {conta
+          ? 'Os dados também estão na tua conta. Um backup dá-te uma cópia em ficheiro.'
+          : 'Os dados existem só neste telemóvel. Se o perderes ou limpares o browser, só um backup os traz de volta.'}{' '}
         {definicoes.ultimoBackup
           ? `Último backup: ${new Date(definicoes.ultimoBackup).toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' })}.`
           : 'Ainda não fizeste nenhum.'}
@@ -60,7 +62,7 @@ export function SeccaoBackup() {
         <div className="space-y-3 rounded-xl bg-noite p-4">
           <p className="text-sm">
             Este backup tem {plural(porConfirmar.jogos.length, 'jogo', 'jogos')} e {plural(porConfirmar.fotos.length, 'foto', 'fotos')}.
-            Vai substituir tudo o que está agora na app.
+            Vai substituir tudo o que está agora na app{conta && ' e na tua conta'}.
           </p>
           <div className="grid grid-cols-2 gap-3">
             <button type="button" onClick={() => setPorConfirmar(null)} className="botao botao-secundario">

@@ -7,10 +7,10 @@ import { CarregarCalendario } from '../definicoes/CarregarCalendario'
 import { LinhaJogo } from '../jogos/LinhaJogo'
 import { BarraBreakEven } from './BarraBreakEven'
 
-export function Dashboard({ abrirJogo }: { abrirJogo: (id: string) => void }) {
+export function Dashboard({ abrirJogo, abrirConta }: { abrirJogo: (id: string) => void; abrirConta: () => void }) {
   const [verTodos, setVerTodos] = useState(false)
   const { jogos, valorLugar, financas: f, hoje } = useDados()
-  if (!valorLugar) return <PrimeirosPassos />
+  if (!valorLugar) return <PrimeirosPassos abrirConta={abrirConta} />
 
   const proximo = jogos.find((j) => j.local === 'casa' && (j.data === hoje ? j.golosPorto === null : !jaComecou(j, hoje)))
   const porResolver = [...f.porMarcar, ...f.semPreco]
@@ -91,14 +91,14 @@ function Saldo() {
   )
 }
 
-function PrimeirosPassos() {
-  const { epoca, jogos, definicoes, alterarDefinicoes } = useDados()
+function PrimeirosPassos({ abrirConta }: { abrirConta: () => void }) {
+  const { conta, epoca, jogos, definicoes, alterarDefinicoes } = useDados()
   const [valor, setValor] = useState<number | null>(null)
   return (
     <div className="space-y-6 py-4">
       <div>
         <h1 className="text-3xl leading-tight font-bold text-balance">Quanto pagaste pelo Lugar Anual {epoca}?</h1>
-        <p className="mt-2 text-nevoa">Fica tudo guardado só neste telemóvel.</p>
+        <p className="mt-2 text-nevoa">{conta ? 'Fica guardado na tua conta.' : 'Fica tudo guardado só neste telemóvel.'}</p>
       </div>
       <form
         className="space-y-4"
@@ -113,6 +113,11 @@ function PrimeirosPassos() {
         </button>
       </form>
       {jogos.length === 0 && <CarregarCalendario />}
+      {!conta && (
+        <button type="button" onClick={abrirConta} className="botao w-full text-azul-claro">
+          Já tenho conta
+        </button>
+      )}
     </div>
   )
 }
