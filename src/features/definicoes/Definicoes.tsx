@@ -37,7 +37,7 @@ export function Definicoes() {
             const { [epoca]: _, ...outras } = definicoes.valorLugar
             alterarDefinicoes({ valorLugar: valor ? { ...outras, [epoca]: valor } : outras })
           }}
-          ajuda="Inclui todas as competições. Se um jogo tiver custo extra, regista-o na ficha desse jogo."
+          ajuda="Inclui todas as competições. Se um jogo tiver custo extra, regista-o em Editar jogo."
         />
       </Seccao>
       <SeccaoConta />

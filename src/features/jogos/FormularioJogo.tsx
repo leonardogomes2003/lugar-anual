@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Campo, Interruptor, Segmentos } from '../../components/Campos'
+import { Campo, CampoEuros, Interruptor, Segmentos } from '../../components/Campos'
 import { Folha } from '../../components/Folha'
 import { dataValida, horaValida, par } from '../../data/validar'
 import { epocaDe } from '../../domain/epoca'
@@ -26,6 +26,8 @@ export function FormularioJogo({ jogo, fechar, aoGuardar }: Props) {
   const [porConfirmar, setPorConfirmar] = useState(jogo?.dataPorConfirmar ?? false)
   const [golos, setGolos] = useState([texto(jogo?.golosPorto), texto(jogo?.golosAdversario)])
   const [penaltis, setPenaltis] = useState([texto(jogo?.penaltisPorto), texto(jogo?.penaltisAdversario)])
+  const [incluidoNoLugar, setIncluidoNoLugar] = useState(jogo?.incluidoNoLugar ?? true)
+  const [custoExtra, setCustoExtra] = useState(jogo?.custoExtra ?? null)
   const [erro, setErro] = useState('')
   const [aApagar, setAApagar] = useState(false)
 
@@ -51,7 +53,7 @@ export function FormularioJogo({ jogo, fechar, aoGuardar }: Props) {
       penaltisPorto,
       penaltisAdversario,
     }
-    const guardado = jogo ? { ...jogo, ...dados } : novoJogo(dados)
+    const guardado = { ...(jogo ?? novoJogo(dados)), ...dados, incluidoNoLugar, custoExtra }
     guardarJogo(guardado)
     aoGuardar(guardado.id)
   }
@@ -128,6 +130,20 @@ export function FormularioJogo({ jogo, fechar, aoGuardar }: Props) {
         <ParDeNumeros titulo="Resultado" adversario={adversario} valores={golos} mudar={setGolos} />
         {podeTerPenaltis && (
           <ParDeNumeros titulo="Penáltis (se houve)" adversario={adversario} valores={penaltis} mudar={setPenaltis} />
+        )}
+
+        {local === 'casa' && (
+          <div>
+            <Interruptor nome="Incluído no Lugar Anual" ligado={incluidoNoLugar} mudar={setIncluidoNoLugar} />
+            {!incluidoNoLugar && (
+              <CampoEuros
+                nome="Custo extra que paguei"
+                valor={custoExtra}
+                mudar={setCustoExtra}
+                ajuda="Soma ao custo do Lugar Anual se fores ao jogo."
+              />
+            )}
+          </div>
         )}
 
         {erro && <p role="alert" className="text-sm font-semibold text-alerta">{erro}</p>}

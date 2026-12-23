@@ -60,7 +60,7 @@ function Presenca({ jogo, passou }: { jogo: Jogo; passou: boolean }) {
   )
 }
 
-/** "Sim" abre logo a ficha, para pôr o preço e o diário enquanto a memória está fresca. */
+/** "Sim" abre logo a ficha, para pôr o preço enquanto a memória está fresca. */
 export function MarcarPresenca({ jogo, abrir }: { jogo: Jogo; abrir: (id: string) => void }) {
   const { alterarJogo } = useDados()
   const responder = (fui: boolean) => {

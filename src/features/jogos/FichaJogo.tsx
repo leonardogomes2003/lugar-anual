@@ -1,5 +1,5 @@
 import { Pencil } from 'lucide-react'
-import { CampoEuros, Interruptor, Segmentos } from '../../components/Campos'
+import { CampoEuros, Segmentos } from '../../components/Campos'
 import { Folha } from '../../components/Folha'
 import { dataLonga, formatarEuros } from '../../domain/formatos'
 import { precoSugerido } from '../../domain/financas'
@@ -54,7 +54,7 @@ function LugarAnualDoJogo({ jogo, passou }: { jogo: Jogo; passou: boolean }) {
       )}
 
       <CampoEuros
-        nome="Preço do bilhete individual no meu setor"
+        nome="Preço do bilhete no meu setor"
         valor={jogo.precoBilhete}
         mudar={(precoBilhete) => mudar({ precoBilhete })}
         ajuda={
@@ -70,21 +70,11 @@ function LugarAnualDoJogo({ jogo, passou }: { jogo: Jogo; passou: boolean }) {
         }
       />
 
-      <div>
-        <Interruptor
-          nome="Incluído no Lugar Anual"
-          ligado={jogo.incluidoNoLugar}
-          mudar={(incluidoNoLugar) => mudar({ incluidoNoLugar })}
-        />
-        {!jogo.incluidoNoLugar && (
-          <CampoEuros
-            nome="Custo extra que paguei"
-            valor={jogo.custoExtra}
-            mudar={(custoExtra) => mudar({ custoExtra })}
-            ajuda="Soma ao custo do Lugar Anual se fores ao jogo."
-          />
-        )}
-      </div>
+      {!jogo.incluidoNoLugar && (
+        <p className="text-sm text-nevoa">
+          Fora do Lugar Anual{jogo.custoExtra ? `, com ${formatarEuros(jogo.custoExtra)} de custo extra` : ''}. Muda isto em Editar jogo.
+        </p>
+      )}
 
       {passou && jogo.fui && <DiarioEstadio jogo={jogo} />}
     </div>

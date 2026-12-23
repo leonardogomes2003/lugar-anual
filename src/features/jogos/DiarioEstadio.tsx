@@ -1,38 +1,47 @@
+import { useState } from 'react'
 import { Campo, Estrelas } from '../../components/Campos'
 import type { Diario, Jogo } from '../../domain/tipos'
 import { useDados } from '../../state/dados'
 import { Fotos } from './Fotos'
+
+const TEXTOS = [
+  { chave: 'comQuem', nome: 'Com quem fui' },
+  { chave: 'marcadores', nome: 'Quem marcou os golos' },
+  { chave: 'notas', nome: 'Notas' },
+] as const
 
 export function DiarioEstadio({ jogo }: { jogo: Jogo }) {
   const { alterarJogo } = useDados()
   const { diario } = jogo
   const mudar = (mudancas: Partial<Diario>) => alterarJogo(jogo.id, { diario: { ...diario, ...mudancas } })
 
+  // Campos que a app já não pede. Só aparecem nos jogos em que tinham sido preenchidos,
+  // e ficam à vista até fechar a ficha, mesmo que se apague o texto.
+  const [antigos] = useState(() => ({
+    exibicao: diario.exibicao > 0,
+    textos: TEXTOS.filter((t) => diario[t.chave]),
+  }))
+
   return (
-    <section className="space-y-5 border-t border-linha pt-5">
-      <div>
-        <h3 className="text-lg font-bold">Diário de estádio</h3>
-        <p className="text-sm text-nevoa">Tudo opcional. Fica guardado à medida que escreves.</p>
-      </div>
-      <div className="space-y-1">
-        <Estrelas nome="Ambiente" valor={diario.ambiente} mudar={(ambiente) => mudar({ ambiente })} />
+    <section className="space-y-4 border-t border-linha pt-4">
+      <p className="text-sm text-nevoa">Se quiseres</p>
+      <Estrelas nome="Ambiente" valor={diario.ambiente} mudar={(ambiente) => mudar({ ambiente })} />
+      {antigos.exibicao && (
         <Estrelas nome="Exibição" valor={diario.exibicao} mudar={(exibicao) => mudar({ exibicao })} />
-      </div>
-      <Campo nome="Com quem fui">
-        {(id) => (
-          <input id={id} className="campo" value={diario.comQuem} onChange={(e) => mudar({ comQuem: e.target.value })} />
-        )}
-      </Campo>
-      <Campo nome="Quem marcou os golos">
-        {(id) => (
-          <input id={id} className="campo" value={diario.marcadores} onChange={(e) => mudar({ marcadores: e.target.value })} />
-        )}
-      </Campo>
-      <Campo nome="Notas">
-        {(id) => (
-          <textarea id={id} rows={3} className="campo" value={diario.notas} onChange={(e) => mudar({ notas: e.target.value })} />
-        )}
-      </Campo>
+      )}
+      {antigos.textos.map(({ chave, nome }) => (
+        <Campo key={chave} nome={nome}>
+          {(id) => (
+            <textarea
+              id={id}
+              rows={chave === 'notas' ? 3 : 1}
+              className="campo"
+              value={diario[chave]}
+              onChange={(e) => mudar({ [chave]: e.target.value })}
+            />
+          )}
+        </Campo>
+      ))}
       <Fotos jogoId={jogo.id} />
     </section>
   )

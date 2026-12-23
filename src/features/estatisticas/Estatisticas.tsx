@@ -60,7 +60,7 @@ export function Estatisticas({ abrirJogo }: { abrirJogo: (id: string) => void })
           {pior && <JogoDaEpoca titulo="Pior jogo" jogo={pior} abrir={abrirJogo} />}
         </>
       ) : (
-        <p className="text-sm text-nevoa">Dá estrelas ao Ambiente e à Exibição num jogo para veres aqui o melhor e o pior da época.</p>
+        <p className="text-sm text-nevoa">Dá estrelas ao Ambiente nos jogos a que foste para veres aqui o melhor e o pior da época.</p>
       )}
     </div>
   )
